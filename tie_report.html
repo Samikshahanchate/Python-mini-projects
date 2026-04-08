@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TIE Analyzer Report</title>
+<style>
+  :root { --primary: #0078d4; --danger: #d13438; --success: #107c10; --warn: #ffaa44; --bg: #f5f5f5; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: #333; padding: 2rem; }
+  h1 { color: var(--primary); margin-bottom: 0.5rem; }
+  .subtitle { color: #666; margin-bottom: 2rem; }
+  .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
+  .card { background: #fff; border-radius: 8px; padding: 1.5rem; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+  .card .label { font-size: 0.85rem; color: #666; text-transform: uppercase; letter-spacing: 0.05em; }
+  .card .value { font-size: 2rem; font-weight: 700; margin-top: 0.25rem; }
+  .card .value.swe { color: var(--primary); }
+  .card .value.support { color: var(--warn); }
+  .card .value.total { color: var(--danger); }
+  .bar-container { background: #e0e0e0; border-radius: 4px; height: 24px; display: flex; overflow: hidden; margin-bottom: 2rem; }
+  .bar-swe { background: var(--primary); height: 100%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; font-weight: 600; }
+  .bar-support { background: var(--warn); height: 100%; display: flex; align-items: center; justify-content: center; color: #333; font-size: 0.8rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+  th { background: var(--primary); color: #fff; padding: 0.75rem 1rem; text-align: left; font-weight: 600; }
+  td { padding: 0.75rem 1rem; border-bottom: 1px solid #eee; }
+  tr:hover td { background: #f0f6ff; }
+  .sev-1 { color: var(--danger); font-weight: 700; }
+  .sev-2 { color: var(--warn); font-weight: 600; }
+  .sev-3 { color: #666; }
+  .status-active { color: var(--danger); }
+  .status-mitigated { color: var(--warn); }
+  .status-resolved { color: var(--success); }
+  .footer { text-align: center; color: #999; font-size: 0.85rem; margin-top: 2rem; }
+</style>
+</head>
+<body>
+<h1>🔍 TIE Analyzer Report</h1>
+<p class="subtitle">Top 10 High TIE Incidents — Teams 23324, 23325 — Generated 2026-04-08 22:42</p>
+
+<div class="summary-grid">
+  <div class="card">
+    <div class="label">Total Incidents</div>
+    <div class="value total">10</div>
+  </div>
+  <div class="card">
+    <div class="label">Total TIE</div>
+    <div class="value total">2358.7 hrs</div>
+  </div>
+  <div class="card">
+    <div class="label">SWE Time</div>
+    <div class="value swe">255.6 hrs (51.8%)</div>
+  </div>
+  <div class="card">
+    <div class="label">Support Time</div>
+    <div class="value support">238.0 hrs (48.2%)</div>
+  </div>
+</div>
+
+<div class="bar-container">
+  <div class="bar-swe" style="width: 51.8%">SWE 51.8%</div>
+  <div class="bar-support" style="width: 48.2%">Support 48.2%</div>
+</div>
+
+<h2 style="margin-bottom:1rem;">Incident Details</h2>
+<table>
+<thead>
+  <tr>
+    <th>ID</th>
+    <th>Title</th>
+    <th>Sev</th>
+    <th>Service</th>
+    <th>Status</th>
+    <th>Total TIE</th>
+    <th>SWE hrs</th>
+    <th>Support hrs</th>
+    <th>Entries</th>
+  </tr>
+</thead>
+<tbody>
+
+  <tr>
+    <td>100008</td>
+    <td>DNS resolution failures in region</td>
+    <td class="sev-2">Sev 2</td>
+    <td>Azure DevOps</td>
+    <td class="status-resolved">Resolved</td>
+    <td><strong>398.8</strong></td>
+    <td>36.0</td>
+    <td>26.7</td>
+    <td>14</td>
+  </tr>
+
+  <tr>
+    <td>100002</td>
+    <td>Deployment pipeline stuck in pending</td>
+    <td class="sev-3">Sev 3</td>
+    <td>Azure App Service</td>
+    <td class="status-resolved">Resolved</td>
+    <td><strong>335.3</strong></td>
+    <td>40.2</td>
+    <td>21.6</td>
+    <td>16</td>
+  </tr>
+
+  <tr>
+    <td>100006</td>
+    <td>SSL certificate rotation failure</td>
+    <td class="sev-3">Sev 3</td>
+    <td>Azure App Service</td>
+    <td class="status-mitigated">Mitigated</td>
+    <td><strong>322.0</strong></td>
+    <td>11.6</td>
+    <td>8.9</td>
+    <td>6</td>
+  </tr>
+
+  <tr>
+    <td>100007</td>
+    <td>Authentication service timeout</td>
+    <td class="sev-3">Sev 3</td>
+    <td>Azure CDN</td>
+    <td class="status-mitigated">Mitigated</td>
+    <td><strong>303.2</strong></td>
+    <td>19.5</td>
+    <td>43.3</td>
+    <td>14</td>
+  </tr>
+
+  <tr>
+    <td>100005</td>
+    <td>Intermittent 500 errors on API endpoint</td>
+    <td class="sev-1">Sev 1</td>
+    <td>Azure Networking</td>
+    <td class="status-active">Active</td>
+    <td><strong>270.4</strong></td>
+    <td>17.9</td>
+    <td>3.4</td>
+    <td>6</td>
+  </tr>
+
+  <tr>
+    <td>100009</td>
+    <td>DNS resolution failures in region</td>
+    <td class="sev-2">Sev 2</td>
+    <td>Azure Networking</td>
+    <td class="status-mitigated">Mitigated</td>
+    <td><strong>217.1</strong></td>
+    <td>24.6</td>
+    <td>29.0</td>
+    <td>14</td>
+  </tr>
+
+  <tr>
+    <td>100001</td>
+    <td>Intermittent 500 errors on API endpoint</td>
+    <td class="sev-3">Sev 3</td>
+    <td>Azure Networking</td>
+    <td class="status-resolved">Resolved</td>
+    <td><strong>216.5</strong></td>
+    <td>26.9</td>
+    <td>22.3</td>
+    <td>8</td>
+  </tr>
+
+  <tr>
+    <td>100000</td>
+    <td>Deployment pipeline stuck in pending</td>
+    <td class="sev-2">Sev 2</td>
+    <td>Azure Networking</td>
+    <td class="status-resolved">Resolved</td>
+    <td><strong>138.6</strong></td>
+    <td>15.2</td>
+    <td>26.4</td>
+    <td>10</td>
+  </tr>
+
+  <tr>
+    <td>100004</td>
+    <td>High latency on database queries</td>
+    <td class="sev-1">Sev 1</td>
+    <td>Azure Monitor</td>
+    <td class="status-resolved">Resolved</td>
+    <td><strong>125.9</strong></td>
+    <td>28.4</td>
+    <td>30.8</td>
+    <td>16</td>
+  </tr>
+
+  <tr>
+    <td>100003</td>
+    <td>SSL certificate rotation failure</td>
+    <td class="sev-2">Sev 2</td>
+    <td>Azure Kubernetes Service</td>
+    <td class="status-active">Active</td>
+    <td><strong>30.9</strong></td>
+    <td>35.3</td>
+    <td>25.6</td>
+    <td>15</td>
+  </tr>
+
+</tbody>
+</table>
+
+<h2 style="margin-bottom:1rem;">Summary</h2>
+<div class="card" style="margin-bottom:2rem;">
+  <p>Across <strong>10</strong> high-TIE incidents, the total Time in Engineering was
+     <strong>2358.7 hours</strong>.</p>
+  <ul style="margin-top:0.75rem; padding-left:1.5rem;">
+    <li><strong>SWE engineers</strong> spent 255.6 hours (51.8%) on investigation, root-cause analysis, and fixes.</li>
+    <li><strong>Support engineers</strong> spent 238.0 hours (48.2%) on customer communication, log collection, and escalation.</li>
+  </ul>
+  <p style="margin-top:0.75rem; color:#666;">
+    Discussion entries from automated systems (CN=) and gaustav were excluded from the analysis.
+  </p>
+</div>
+
+<div class="footer">TIE Analyzer — agency-cli-project — 2026-04-08 22:42</div>
+</body>
+</html>
